@@ -16,6 +16,8 @@
 
 package org.springframework.http.server.observation;
 
+import java.util.Locale;
+
 import io.micrometer.common.KeyValue;
 import io.micrometer.common.KeyValues;
 
@@ -82,7 +84,7 @@ public class DefaultServerRequestObservationConvention implements ServerRequestO
 
 	@Override
 	public String getContextualName(ServerRequestObservationContext context) {
-		String httpMethod = context.getCarrier().getMethod().toLowerCase();
+		String httpMethod = context.getCarrier().getMethod().toLowerCase(Locale.ROOT);
 		if (context.getPathPattern() != null) {
 			return "http %s %s".formatted(httpMethod, context.getPathPattern());
 		}
